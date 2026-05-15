@@ -13,3 +13,9 @@ function getComputerChoice() {
       return 'scissors'
   }
 }
+
+function getHumanChoice() {
+  // assuming the choice is valid, as stated in the assignment
+  return prompt("Rock, paper, or scissors?").toLowerCase()
+}
+
