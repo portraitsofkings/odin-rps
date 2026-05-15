@@ -19,59 +19,55 @@ function getHumanChoice() {
   return prompt("Rock, paper, or scissors?").toLowerCase()
 }
 
+function capitalize(string) {
+  const firstChar = string.slice(0, 1).toUpperCase()
+  return firstChar + string.slice(1)
+}
+
+/**
+  * @param {string} choiceA
+  * @param {string} choiceB
+  * @returns {number} 0: Tie or bad arguments, 1: choiceA wins, 2: choiceB wins
+  */
+function getWinner(choiceA, choiceB) {
+  if (choiceA === choiceB) {
+    return 0
+  }
+
+  switch(choiceA) {
+    case "rock":
+      return choiceB === "scissors" ? 1 : 2
+    case "paper":
+      return choiceB === "rock" ? 1 : 2
+    case "scissors":
+      return choiceB === "paper" ? 1 : 2
+    default:
+      return 0
+  }
+}
 
 function playGame() {
   let humanScore = 0
   let computerScore = 0
 
-  // Oh my god...
   function playRound(humanChoice, computerChoice) {
-    switch(humanChoice) {
-      case "rock":
-        switch(computerChoice) {
-          case "rock":
-            console.log("Tie!")
-            break
-          case "paper":
-            console.log("Paper beats rock. You lost the round.")
-            computerScore++
-            break
-          case "scissors":
-            console.log("Rock beats scissors. You won the round.")
-            humanScore++
-            break
-        }
+    switch(getWinner(humanChoice, computerChoice)) {
+      case 0: {
+        console.log("Tie.")
         break
-      case "paper":
-        switch(computerChoice) {
-          case "rock":
-            console.log("Paper beats rock. You won the round.")
-            humanScore++
-            break
-          case "paper":
-            console.log("Tie!")
-            break
-          case "scissors":
-            console.log("Scissors beat paper. You lost the round.")
-            computerScore++
-            break
-        }
+      }
+      case 1: {
+        const message = `${humanChoice} beats ${computerChoice}. You won the round.`
+        console.log(capitalize(message))
+        humanScore++
         break
-      case "scissors":
-        switch(computerChoice) {
-          case "rock":
-            console.log("Rock beats scissors. You lost the round.")
-            computerScore++
-            break
-          case "paper":
-            console.log("Scissors beat paper. You won the round.")
-            humanScore++
-            break
-          case "scissors":
-            console.log("Tie!")
-            break
-        }
+      }
+      case 2: {
+        const message = `${computerChoice} beats ${humanChoice}. You lost the round.`
+        console.log(capitalize(message))
+        computerScore++
         break
+      }
     }
   }
 
@@ -82,12 +78,10 @@ function playGame() {
   const finalScore = `You: ${humanScore}, Computer: ${computerScore}`
   if (humanScore > computerScore) {
     alert(`You won! Final score: ${finalScore}`)
-    console.log(finalScore)
   } else if (computerScore > humanScore) {
     alert(`You lost. Final score: ${finalScore}`)
-    console.log(finalScore)
   } else {
     alert(`Tie. Final score: ${finalScore}`)
-    console.log(finalScore)
   }
+  console.log(finalScore)
 }
