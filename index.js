@@ -46,30 +46,33 @@ function getWinner(choiceA, choiceB) {
   }
 }
 
-function playGame() {
-  let humanScore = 0
-  let computerScore = 0
-
-  function playRound(humanChoice, computerChoice) {
-    switch(getWinner(humanChoice, computerChoice)) {
-      case 0: {
-        console.log("Tie.")
-        break
-      }
-      case 1: {
-        const message = `${humanChoice} beats ${computerChoice}. You won the round.`
-        console.log(capitalize(message))
-        humanScore++
-        break
-      }
-      case 2: {
-        const message = `${computerChoice} beats ${humanChoice}. You lost the round.`
-        console.log(capitalize(message))
-        computerScore++
-        break
-      }
+function playRound(humanChoice, computerChoice) {
+  switch(getWinner(humanChoice, computerChoice)) {
+    case 0: {
+      console.log("Tie.")
+      break
+    }
+    case 1: {
+      const message = `${humanChoice} beats ${computerChoice}. You won the round.`
+      console.log(capitalize(message))
+      humanScore++
+      break
+    }
+    case 2: {
+      const message = `${computerChoice} beats ${humanChoice}. You lost the round.`
+      console.log(capitalize(message))
+      computerScore++
+      break
     }
   }
+}
+
+let humanScore = 0
+let computerScore = 0
+
+function playGame() {
+  humanScore = 0
+  computerScore = 0
 
   for (i = 1; i <= 5; i++) {
     playRound(getHumanChoice(), getComputerChoice())
